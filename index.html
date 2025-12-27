@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио Рамиля Шипаева | Юный программист</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --secondary: #34a853;
+            --accent: #ea4335;
+            --bg-light: #f8f9fa;
+            --text-light: #202124;
+            --card-light: #ffffff;
+            --shadow-light: rgba(0, 0, 0, 0.1);
+            --bg-dark: #0d1117;
+            --text-dark: #e6edf3;
+            --card-dark: #161b22;
+            --shadow-dark: rgba(0, 0, 0, 0.3);
+            --new-year-red: #d32f2f;
+            --new-year-green: #2e7d32;
+            --new-year-gold: #ff9800;
+            --snow-white: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.5s ease, color 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-light);
+            color: var(--text-light);
+            position: relative;
+            overflow-x: hidden;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+        
+        body.dark-theme {
+            background-color: var(--bg-dark);
+            color: var(--text-dark);
+        }
+        
+        /* Новогодние украшения */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: var(--snow-white);
+            font-size: 1em;
+            animation: fall linear forwards;
+            z-index: 1000;
+            pointer-events: none;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .ornament {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+            z-index: -1;
+        }
+        
+        .ornament.red {
+            background-color: var(--new-year-red);
+            box-shadow: 0 0 10px var(--new-year-red);
+        }
+        
+        .ornament.green {
+            background-color: var(--new-year-green);
+            box-shadow: 0 0 10px var(--new-year-green);
+        }
+        
+        .ornament.gold {
+            background-color: var(--new-year-gold);
+            box-shadow: 0 0 10px var(--new-year-gold);
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+        
+        .new-year-title {
+            position: relative;
+            display: inline-block;
+            color: var(--new-year-red);
+            text-shadow: 0 0 5px var(--new-year-gold);
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px var(--new-year-gold), 0 0 10px var(--new-year-gold);
+            }
+            to {
+                text-shadow: 0 0 10px var(--new-year-red), 0 0 20px var(--new-year-red), 0 0 30px var(--new-year-red);
+            }
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--new-year-green), var(--new-year-red));
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        body.dark-theme header {
+            background: linear-gradient(135deg, #1b5e20, #b71c1c);
+            box-shadow: 0 4px 12px var(--shadow-dark);
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--new-year-gold);
+            animation: spin 10s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--new-year-gold);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(30deg);
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(46, 125, 50, 0.1), rgba(211, 47, 47, 0.1));
+            border-radius: 15px;
+            box-shadow: 0 10px 20px var(--shadow-light);
+            animation: slideUp 1s ease-out;
+        }
+        
+        body.dark-theme .hero {
+            background: linear-gradient(135deg, rgba(27, 94, 32, 0.2), rgba(183, 28, 28, 0.2));
+            box-shadow: 0 10px 20px var(--shadow-dark);
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .hero-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--new-year-red);
+        }
+        
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: inherit;
+        }
+        
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border: 5px solid var(--new-year-gold);
+            animation: pulse 2s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            }
+            100% {
+                box-shadow: 0 15px 30px rgba(255, 152, 0, 0.4);
+            }
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin: 2.5rem 0 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--new-year-green);
+            display: inline-block;
+            color: var(--new-year-green);
+        }
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .card {
+            background-color: var(--card-light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px var(--shadow-light);
+            transition: transform 0.3s ease;
+            border-top: 5px solid var(--new-year-red);
+        }
+        
+        body.dark-theme .card {
+            background-color: var(--card-dark);
+            box-shadow: 0 5px 15px var(--shadow-dark);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        body.dark-theme .card h3 {
+            color: #8ab4f8;
+        }
+        
+        .card-icon {
+            color: var(--new-year-gold);
+            font-size: 1.5rem;
+        }
+        
+        .skills-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+        
+        .skill-tag {
+            background-color: var(--new-year-green);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .dreams-list {
+            list-style: none;
+        }
+        
+        .dreams-list li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .dreams-list li:before {
+            content: "★";
+            color: var(--new-year-gold);
+            position: absolute;
+            left: 0;
+        }
+        
+        .highlight {
+            color: var(--new-year-red);
+            font-weight: bold;
+            animation: blink 2s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+        
+        /* Контакты */
+        .contact-card {
+            background: linear-gradient(135deg, rgba(26, 115, 232, 0.1), rgba(52, 168, 83, 0.1));
+            border-radius: 15px;
+            padding: 2.5rem;
+            text-align: center;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px var(--shadow-light);
+            border-left: 8px solid var(--new-year-red);
+            border-right: 8px solid var(--new-year-green);
+            animation: glow-border 3s infinite alternate;
+        }
+        
+        body.dark-theme .contact-card {
+            background: linear-gradient(135deg, rgba(26, 115, 232, 0.2), rgba(52, 168, 83, 0.2));
+            box-shadow: 0 10px 30px var(--shadow-dark);
+        }
+        
+        @keyframes glow-border {
+            0% {
+                border-left-color: var(--new-year-red);
+                border-right-color: var(--new-year-green);
+            }
+            50% {
+                border-left-color: var(--new-year-gold);
+                border-right-color: var(--new-year-red);
+            }
+            100% {
+                border-left-color: var(--new-year-green);
+                border-right-color: var(--new-year-gold);
+            }
+        }
+        
+        .contact-title {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--new-year-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .email-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-decoration: none;
+            padding: 1rem 2rem;
+            background-color: var(--card-light);
+            border-radius: 50px;
+            box-shadow: 0 5px 15px var(--shadow-light);
+            transition: all 0.3s ease;
+            margin: 1rem 0;
+            border: 3px solid transparent;
+        }
+        
+        body.dark-theme .email-link {
+            background-color: var(--card-dark);
+            box-shadow: 0 5px 15px var(--shadow-dark);
+            color: #8ab4f8;
+        }
+        
+        .email-link:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px var(--shadow-light);
+            border-color: var(--new-year-gold);
+            color: var(--new-year-red);
+        }
+        
+        body.dark-theme .email-link:hover {
+            box-shadow: 0 10px 25px var(--shadow-dark);
+            color: #ff6b6b;
+        }
+        
+        .email-icon {
+            color: var(--new-year-gold);
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .contact-note {
+            margin-top: 1.5rem;
+            font-style: italic;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+        
+        body.dark-theme .contact-note {
+            color: var(--text-dark);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--new-year-green), var(--new-year-red));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            z-index: 10;
+        }
+        
+        body.dark-theme footer {
+            background: linear-gradient(135deg, #1b5e20, #b71c1c);
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .copyright {
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .author {
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .author-icon {
+            color: var(--new-year-gold);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                justify-content: center;
+            }
+            
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-text h2 {
+                font-size: 2rem;
+            }
+            
+            .contact-title {
+                font-size: 1.8rem;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .email-link {
+                font-size: 1.4rem;
+                padding: 0.8rem 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .email-link {
+                font-size: 1.2rem;
+                flex-direction: column;
+                gap: 10px;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="light-theme">
+    <!-- Новогодние снежинки -->
+    <div id="snowflakes-container"></div>
+    
+    <!-- Новогодние украшения -->
+    <div class="ornament red" style="top: 15%; left: 5%;"></div>
+    <div class="ornament green" style="top: 25%; right: 7%;"></div>
+    <div class="ornament gold" style="top: 70%; left: 10%;"></div>
+    <div class="ornament red" style="top: 80%; right: 5%;"></div>
+    <div class="ornament green" style="top: 40%; left: 15%;"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-code logo-icon"></i>
+                <h1>Шипаев Рамиль</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#skills">Навыки</a></li>
+                    <li><a href="#dreams">Мечты</a></li>
+                    <li><a href="#goal">Цель</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" id="themeToggle" aria-label="Сменить тему">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="container">
+        <section class="hero">
+            <div class="hero-text">
+                <h2><span class="new-year-title">Новогоднее портфолио</span><br>Юного программиста</h2>
+                <p><strong>10 лет</strong>, город <strong>Каменск-Уральский</strong></p>
+                <p>Ученик школы программирования <strong>KIBERone</strong></p>
+                <p>Будущий создатель искусственного интеллекта</p>
+            </div>
+            <div class="hero-image">
+                <img src="hero.png" alt="Рамиль Шипаев - юный программист" id="heroImage">
+            </div>
+        </section>
+        
+        <h2 class="section-title" id="about">Обо мне</h2>
+        <div class="cards">
+            <div class="card">
+                <h3><i class="fas fa-user card-icon"></i> Кто я?</h3>
+                <p>Привет! Меня зовут Рамиль. Я учусь в школе программирования <strong>KIBERone</strong> и уже сейчас знаю, что мое будущее будет связано с технологиями. Мне нравится разбираться в том, как устроены компьютеры и программы, и я сам хочу создавать то, что будет полезно и интересно людям.</p>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-graduation-cap card-icon"></i> Образование</h3>
+                <p>Я активно изучаю программирование в школе <strong>KIBERone</strong>, где получаю знания и практические навыки в создании программ и приложений. Мои преподаватели отмечают мой интерес к сложным задачам и способность быстро осваивать новые технологии.</p>
+            </div>
+        </div>
+        
+        <h2 class="section-title" id="skills">Мои навыки</h2>
+        <div class="cards">
+            <div class="card">
+                <h3><i class="fas fa-laptop-code card-icon"></i> Навыки программирования</h3>
+                <p><strong>Основной язык:</strong> <span class="highlight">C#</span> — на нем у меня получается лучше всего. Я понимаю его логику и могу создавать различные проекты.</p>
+                <p><strong>Дополнительный язык:</strong> <span class="highlight">Python</span> — я немного им владею и продолжаю изучать его возможности.</p>
+                <div class="skills-list">
+                    <span class="skill-tag">C#</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Алгоритмы</span>
+                    <span class="skill-tag">Создание приложений</span>
+                    <span class="skill-tag">Компьютерная грамотность</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-brain card-icon"></i> Сфера интересов</h3>
+                <ul>
+                    <li>Создание компьютерных программ и приложений</li>
+                    <li>Изучение работы компьютеров</li>
+                    <li><strong>Искусственный интеллект и нейросети</strong> — это моя большая цель!</li>
+                    <li>Новые технологии и гаджеты</li>
+                    <li>Видеоигры и их разработка</li>
+                </ul>
+            </div>
+        </div>
+        
+        <h2 class="section-title" id="goal">Моя главная цель</h2>
+        <div class="cards">
+            <div class="card">
+                <h3><i class="fas fa-bullseye card-icon"></i> Цель на будущее</h3>
+                <p><strong>Создать собственную нейросеть.</strong> Я хочу понять, как работает искусственный интеллект, и попробовать сделать свой собственный умный алгоритм.</p>
+                <p>Я верю, что уже через несколько лет смогу создать свою первую нейросеть, которая будет решать интересные задачи, например, распознавать изображения или помогать в учебе другим детям.</p>
+            </div>
+        </div>
+        
+        <h2 class="section-title" id="dreams">Мои мечты</h2>
+        <div class="cards">
+            <div class="card">
+                <h3><i class="fas fa-star card-icon"></i> Что я хочу достичь</h3>
+                <p>Я верю, что программирование — это ключ к исполнению мечтаний. А мечтаю я о многом:</p>
+                <ul class="dreams-list">
+                    <li><strong>Стать профессионалом</strong>, чтобы <span class="highlight">много зарабатывать</span> любимым делом</li>
+                    <li><strong>Съездить в отпуск за границу</strong> <span class="highlight">(и это скоро сбудется!)</span></li>
+                    <li>Обзавестись <strong>крутой машиной</strong> (возможно, даже с автопилотом, который я помогу улучшить!)</li>
+                    <li>Завести <strong>добрую и верную собаку</strong></li>
+                    <li>Окружить себя <strong>отличными друзьями</strong> — как в жизни, так и в IT-сообществе</li>
+                </ul>
+                <p style="margin-top: 15px; font-style: italic; color: var(--new-year-gold);">"Учиться, программировать, мечтать и достигать!" — мой девиз</p>
+            </div>
+        </div>
+        
+        <h2 class="section-title" id="contacts">Контакты</h2>
+        <div class="contact-card">
+            <h3 class="contact-title">
+                <i class="fas fa-envelope-open-text"></i>
+                Свяжитесь со мной
+            </h3>
+            <p style="font-size: 1.2rem; margin-bottom: 1.5rem;">Если у вас есть интересные проекты, предложения или вы хотите пообщаться о программировании — напишите мне!</p>
+            
+            <a href="mailto:kiberars@gmail.com" class="email-link" id="emailLink">
+                <i class="fas fa-envelope email-icon"></i>
+                <span>kiberars@gmail.com</span>
+            </a>
+            
+            <p class="contact-note">Я всегда рад новым знакомствам и интересным идеям! Отвечаю на письма в течение 1-2 дней.</p>
+            
+            <div style="margin-top: 2rem; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-map-marker-alt" style="color: var(--new-year-green);"></i>
+                    <span>Каменск-Уральский</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-user-graduate" style="color: var(--new-year-red);"></i>
+                    <span>Ученик KIBERone</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-code" style="color: var(--new-year-gold);"></i>
+                    <span>Программист</span>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="copyright">
+                &copy; Портфолио Рамиля Шипаева. Каменск-Уральский, 2026
+            </div>
+            <div class="author">
+                <i class="fas fa-code author-icon"></i>
+                Сайт создан: Рамиль Шипаев, юный программист KIBERone
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Смена темы
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const themeIcon = themeToggle.querySelector('i');
+        
+        // Проверяем сохраненную тему
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-theme');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-theme');
+            
+            if (body.classList.contains('dark-theme')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+        
+        // Создание снежинок
+        function createSnowflakes() {
+            const snowflakesContainer = document.getElementById('snowflakes-container');
+            const snowflakeCount = 50;
+            
+            for (let i = 0; i < snowflakeCount; i++) {
+                setTimeout(() => {
+                    const snowflake = document.createElement('div');
+                    snowflake.className = 'snowflake';
+                    snowflake.innerHTML = '❄';
+                    
+                    // Случайная позиция по горизонтали
+                    const startLeft = Math.random() * 100;
+                    snowflake.style.left = `${startLeft}vw`;
+                    
+                    // Случайный размер
+                    const size = Math.random() * 20 + 10;
+                    snowflake.style.fontSize = `${size}px`;
+                    
+                    // Случайная скорость падения
+                    const duration = Math.random() * 10 + 10;
+                    snowflake.style.animationDuration = `${duration}s`;
+                    
+                    // Случайная задержка начала анимации
+                    const delay = Math.random() * 5;
+                    snowflake.style.animationDelay = `${delay}s`;
+                    
+                    snowflakesContainer.appendChild(snowflake);
+                    
+                    // Удаление снежинки после завершения анимации
+                    setTimeout(() => {
+                        snowflake.remove();
+                    }, (duration + delay) * 1000);
+                }, i * 300);
+            }
+        }
+        
+        // Запускаем создание снежинок и повторяем каждые 15 секунд
+        createSnowflakes();
+        setInterval(createSnowflakes, 15000);
+        
+        // Плавная прокрутка для навигации
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Анимация при загрузке изображения
+        const heroImage = document.getElementById('heroImage');
+        heroImage.addEventListener('load', function() {
+            this.style.animation = 'pulse 2s infinite alternate, slideUp 1s ease-out';
+        });
+        
+        // Запасной вариант, если изображение не загрузилось
+        heroImage.addEventListener('error', function() {
+            this.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="%2334a853"/><circle cx="200" cy="150" r="80" fill="%23ff9800"/><rect x="150" y="250" width="100" height="120" fill="%231a73e8"/><text x="200" y="380" font-family="Arial" font-size="30" fill="white" text-anchor="middle">Рамиль</text></svg>';
+            console.log("Изображение hero.png не найдено. Загружена запасная картинка.");
+        });
+        
+        // Анимация для новогодних украшений
+        const ornaments = document.querySelectorAll('.ornament');
+        ornaments.forEach((ornament, index) => {
+            ornament.style.animationDelay = `${index * 0.5}s`;
+        });
+        
+        // Динамическое обновление года в футере
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentYear = new Date().getFullYear();
+            const copyrightElement = document.querySelector('.copyright');
+            if (copyrightElement) {
+                copyrightElement.innerHTML = `&copy; Портфолио Рамиля Шипаева. Каменск-Уральский, ${currentYear}`;
+            }
+        });
+        
+        // Анимация для email ссылки
+        const emailLink = document.getElementById('emailLink');
+        emailLink.addEventListener('mouseenter', function() {
+            const icon = this.querySelector('.email-icon');
+            icon.style.animation = 'bounce 0.5s infinite';
+        });
+        
+        emailLink.addEventListener('mouseleave', function() {
+            const icon = this.querySelector('.email-icon');
+            icon.style.animation = 'bounce 2s infinite';
+        });
+        
+        // Копирование email в буфер обмена при клике
+        emailLink.addEventListener('click', function(e) {
+            // Позволяем стандартное поведение (открытие почтового клиента)
+            // Но также предлагаем скопировать email
+            if (confirm('Хотите скопировать email адрес в буфер обмена?')) {
+                e.preventDefault();
+                const email = 'kiberars@gmail.com';
+                
+                // Копирование в буфер обмена
+                navigator.clipboard.writeText(email).then(() => {
+                    // Временное изменение текста
+                    const originalText = this.querySelector('span').textContent;
+                    this.querySelector('span').textContent = 'Email скопирован!';
+                    this.style.backgroundColor = 'var(--new-year-green)';
+                    this.style.color = 'white';
+                    
+                    setTimeout(() => {
+                        this.querySelector('span').textContent = originalText;
+                        this.style.backgroundColor = '';
+                        this.style.color = '';
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Ошибка копирования: ', err);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
